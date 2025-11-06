@@ -41,7 +41,13 @@ class Zombie:
         self.scale = 1.0
 
     def get_bb(self):
-        return self.x - 100, self.y - 100, self.x + 100, self.y + 100
+        """
+        현재 스케일을 반영한 충돌 박스 반환.
+        원래 절반 크기가 100이던 것을 scale을 곱해 반영.
+        """
+        half_w = 100 * self.scale
+        half_h = 100 * self.scale
+        return self.x - half_w, self.y - half_h, self.x + half_w, self.y + half_h
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
