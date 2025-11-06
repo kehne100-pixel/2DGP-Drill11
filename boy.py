@@ -116,7 +116,7 @@ class Boy:
             self.ball_count -= 1
             b = Ball(self.x + self.face_dir * 40, self.y + 100, self.face_dir * 15)  # 각도 기본 45°
             game_world.add_object(b, 1)
-            # 충돌 그룹 등록
+
             game_world.add_collision_pair('grass:ball', None, b)
             game_world.add_collision_pair('zombie:ball', None, b)
             # (자기 발사 공을 다시 주워도 되게 하려면 유지)
