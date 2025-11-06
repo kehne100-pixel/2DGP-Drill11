@@ -35,7 +35,7 @@ class Ball:
         return self.x - 10, self.y - 10, self.x + 10, self.y + 10
 
     def handle_collision(self, group, other):
-        # 바닥과 부딪히면 멈춘다
+
         if group == 'grass:ball':
             self.stopped = True
             # 바닥 위에 살짝 올려두기(파고들지 않게)

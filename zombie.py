@@ -30,9 +30,9 @@ class Zombie:
         self.load_images()
         self.frame = random.randint(0, 9)
         self.dir = random.choice([-1, 1])
-        # --- 추가 ---
+
         self.hit_count = 0  # 맞은 횟수 (2회면 제거)
-        self.scale = 1.0  # 1.0 -> (1회 피격) 0.5
+        self.scale = 1.0
 
     def get_bb(self):
         half_w = 100 * self.scale
@@ -71,7 +71,7 @@ class Zombie:
 
             self.scale = 0.5
 
-            # 바닥 위에 딱 붙도록 y 재배치 (잔디 top=50)
+
             GROUND_TOP = 50  # grass.get_bb()의 top 값과 동일. :contentReference[oaicite:3]{index=3}
             half_h = 100 * self.scale
             self.y = GROUND_TOP + half_h
