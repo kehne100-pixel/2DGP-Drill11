@@ -16,7 +16,7 @@ class Grass:
         return 0, 0, 1600, 50
 
     def handle_collision(self, group, other):
-        # 잔디는 없어지지 않는다. 공만 멈춘다.
+       
         if group == 'grass:ball':
             other.stopped = True
             l, b, r, t = self.get_bb()
