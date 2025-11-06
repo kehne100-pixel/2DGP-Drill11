@@ -59,7 +59,7 @@ class Zombie:
 
     def handle_collision(self, group, other):
         if group == 'zombie:ball':
-            # 바닥에서 멈춘 공은 무시
+
             if getattr(other, 'stopped', False):
                 return
 
@@ -68,7 +68,7 @@ class Zombie:
                 game_world.remove_object(self)
                 return
 
-            # 한 번 맞으면 절반 크기
+
             self.scale = 0.5
 
             # 바닥 위에 딱 붙도록 y 재배치 (잔디 top=50)
