@@ -44,6 +44,6 @@ class Ball:
         # 소년이 주운 공은 사라짐(소년이 개수 +1은 boy에서 처리)
         elif group == 'boy:ball':
             game_world.remove_object(self)
-        # 좀비를 맞추면 공은 사라짐(좀비는 좀비쪽에서 축소/제거 처리)
+
         elif group == 'zombie:ball':
             game_world.remove_object(self)
