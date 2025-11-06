@@ -23,16 +23,21 @@ class Zombie:
     images = None
 
     def load_images(self):
-        if Zombie.images == None:
+        if Zombie.images is None:
             Zombie.images = {}
             for name in animation_names:
-                Zombie.images[name] = [load_image("./zombie/"+ name + " (%d)" % i + ".png") for i in range(1, 11)]
+                Zombie.images[name] = [
+                    load_image("./zombie/" + name + " (%d).png" % i) for i in range(1, 11)
+                ]
 
     def __init__(self):
-        self.x, self.y = random.randint(1600-800, 1600), 150
+        self.x, self.y = random.randint(1600 - 800, 1600), 150
         self.load_images()
-        self.frame = random.randint(0, 9)
-        self.dir = random.choice([-1,1])
+        self.frame = random.randint(0, 9)  # 시작 프레임 랜덤
+        self.dir = random.choice([-1, 1])  # 처음 방향 랜덤(좌/우)
+
+        # ---- 피격 관련 상태 ----
+        self.hit_count = 0  # 공에 맞은 횟수 (2회면 제거)
 
 
     def get_bb(self):
