@@ -37,8 +37,8 @@ class Zombie:
         self.dir = random.choice([-1, 1])  # 처음 방향 랜덤(좌/우)
 
         # ---- 피격 관련 상태 ----
-        self.hit_count = 0  # 공에 맞은 횟수 (2회면 제거)
-        self.scale = 1.0  # 현재 크기 비율(1.0 → 한 번 맞으면 0.5)
+        self.hit_count = 0
+        self.scale = 1.0
 
     def get_bb(self):
         return self.x - 100, self.y - 100, self.x + 100, self.y + 100
